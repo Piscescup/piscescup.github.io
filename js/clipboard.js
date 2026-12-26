@@ -9,7 +9,7 @@
         field.value = text;
         field.readOnly = true;
         field.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
-        document.body.append(field);
+        (focused?.closest('dialog[open]') || document.body).append(field);
         field.select();
         let copied = false;
         try { copied = document.execCommand('copy'); } catch { /* Manual selection remains available. */ }

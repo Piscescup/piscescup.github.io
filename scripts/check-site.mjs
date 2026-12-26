@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { root, publicFiles } from './site-files.mjs';
-import { loadLocales, translateHtml, bundleLocales } from './locales.mjs';
+import { renderHome } from './home.mjs';
+import { loadLocales, translateHtml, bundleLocales, escapeHtml as esc } from './locales.mjs';
 import { dependencyWidget, validateDependency } from './dependencies.mjs';
 import { loadExamples, renderExamples } from './examples.mjs';
 import { loadTutorials } from './tutorials.mjs';
@@ -67,11 +68,41 @@ for (const [file,page] of pages) {
 const categories = ['minecraft', 'general'];
 assert.deepEqual([...new Set(projects.map(p => p.category))].sort(), [...categories].sort(), 'Expected exactly two project categories.');
 const home = pages.get('index.html').html;
-assert.equal([...home.matchAll(/class="direction-card /g)].length, 4, 'index.html: expected four direction cards');
+assert.equal(home, await renderHome({ zh: dictionaries['zh-CN'], projects, examples }), 'Stale homepage: run npm run generate.');
+assert.doesNotMatch(home, /preview-v0|intro-boot\.js|js\/intro\.js|\{\{\w+\}\}/, 'Remove prototype references and unresolved tokens.');
+const expectedSlugs = projects.map(p => p.slug).sort();
+for (const attr of ['data-project', 'data-detail']) {
+  const actual = [...home.matchAll(new RegExp(attr + '="([^"]+)"', 'g'))].map(match => match[1]).sort();
+  assert.deepEqual(actual, expectedSlugs, 'Expected one ' + attr + ' per project.');
+}
+const covers = [...home.matchAll(/data-feature="([^"]+)"/g)].map(match => match[1]);
+assert.equal(covers.length, 4, 'Expected four featured projects.');
+assert.equal(new Set(covers).size, covers.length, 'Repeated cover.');
+assert(covers.every(slug => expectedSlugs.includes(slug)), 'Featured project is missing from the catalog.');
+assert.equal([...home.matchAll(/class="slide current"/g)].length, 1, 'One visible cover is required without JavaScript.');
+assert(home.includes('<dialog id="detail" aria-labelledby="detail-name">'));
+for (const category of ['all', ...categories]) {
+  const count = projects.filter(p => category === 'all' || p.category === category).length;
+  assert.match(home, new RegExp('data-filter="' + category + '".*?<sup>' + count + '</sup>'), 'Incorrect count for ' + category);
+}
+for (const project of projects) {
+  const { slug, repository, downloads } = project;
+  const row = home.split('data-project="' + slug + '"')[1].split('</li>')[0];
+  const detail = home.split('data-detail="' + slug + '"')[1].split('</template>')[0];
+  for (const html of [row, detail]) {
+    assert(html.includes('href="./projects/' + slug + '.html"'), 'Missing project link: ' + slug);
+    assert(html.includes('href="' + esc(repository) + '"'), 'Wrong repository: ' + slug);
+  }
+  assert(row.includes('data-category="' + project.category + '"'));
+  assert(detail.includes('data-i18n="' + project.leadKey + '"'));
+  for (const url of Object.values(downloads || {})) assert(detail.includes('href="' + esc(url) + '"'), 'Missing download for ' + slug);
+  if (downloads && !Object.keys(downloads).length) assert(detail.includes('data-i18n="home.missingDownload"'));
+  if (project.category === 'minecraft' && !detail.includes('<img ')) assert(detail.includes('data-i18n="home.missingScreen"'));
+  if (project.dependency) assert(detail.includes('href="./projects/' + slug + '.html#getting-started"'));
+}
 for (const category of categories) assert(home.includes(`categories/${category}.html`), 'index.html: missing category entry');
 assert(home.includes('tutorials/index.html'), 'index.html: missing the tutorial direction');
 assert(home.includes('tools/index.html'), 'index.html: missing the tools direction');
-assert.equal([...home.matchAll(/class="work-card"/g)].length, projects.length, 'index.html: expected one card per project');
 for (const file of ['projects/index.html', 'categories/index.html']) {
   assert.equal([...pages.get(file).html.matchAll(/class="category-card /g)].length, 2, file + ': expected two category entry cards');
   for (const category of categories) assert(pages.get(file).html.includes(`categories/${category}.html`), file + ': missing category entry');

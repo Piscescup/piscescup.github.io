@@ -202,7 +202,7 @@ ${scripts.map(script => `  <script src="../js/${script}.js" defer></script>`).jo
 </head>
 <body class="project-page" data-page="project" data-category="${esc(project.category)}" id="top">
   <a class="skip-link" href="#main" data-i18n="project.skip">跳到主要内容</a>
-${body}
+${body.replace(/^ +$/gm, '')}
 </body>
 </html>
 `;

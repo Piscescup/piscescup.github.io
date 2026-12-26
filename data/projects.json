@@ -1006,5 +1006,82 @@
     "downloads": {
       "github": "https://github.com/Piscescup/calc-commands/releases"
     }
+  },
+  {
+    "slug": "pcommon-lib",
+    "name": "pcommon-lib",
+    "heading": "pcommon-lib",
+    "category": "general",
+    "tags": [
+      "java",
+      "java-25",
+      "library"
+    ],
+    "summaryKey": "pcommon-lib.summary",
+    "eyebrowKey": "pcommon-lib.eyebrow",
+    "leadKey": "pcommon-lib.lead",
+    "overviewKey": "pcommon-lib.overview",
+    "glyph": "{ p }",
+    "visual": "commons",
+    "features": [
+      {
+        "titleKey": "pcommon-lib.features.1.title",
+        "descriptionKey": "pcommon-lib.features.1.description"
+      },
+      {
+        "titleKey": "pcommon-lib.features.2.title",
+        "descriptionKey": "pcommon-lib.features.2.description"
+      },
+      {
+        "titleKey": "pcommon-lib.features.3.title",
+        "descriptionKey": "pcommon-lib.features.3.description"
+      }
+    ],
+    "steps": [
+      {
+        "titleKey": "pcommon-lib.steps.1.title",
+        "descriptionKey": "pcommon-lib.steps.1.description"
+      },
+      {
+        "titleKey": "pcommon-lib.steps.2.title",
+        "descriptionKey": "pcommon-lib.steps.2.description"
+      },
+      {
+        "titleKey": "pcommon-lib.steps.3.title",
+        "descriptionKey": "pcommon-lib.steps.3.description"
+      }
+    ],
+    "facts": [
+      {
+        "labelKey": "project.author",
+        "value": "PiscesCup"
+      },
+      {
+        "labelKey": "project.runtime",
+        "value": "Java 25"
+      },
+      {
+        "labelKey": "project.platform",
+        "value": "Java"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "url": "https://github.com/Piscescup/pcommon-lib#installation",
+        "labelKey": "pcommon-lib.sources.link"
+      }
+    ],
+    "repository": "https://github.com/Piscescup/pcommon-lib",
+    "dependency": {
+      "groupId": "io.github.piscescup",
+      "artifactId": "pcommon-lib",
+      "defaultVersion": "1.0.0",
+      "versions": [
+        "1.0.0"
+      ],
+      "status": "source",
+      "checkedAt": "2026-12-26",
+      "sourceUrl": "https://github.com/Piscescup/pcommon-lib#installation"
+    }
   }
 ]

@@ -3,8 +3,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { root, publicFiles } from './site-files.mjs';
 import { loadLocales, escapeHtml as esc, translateHtml, bundleLocales } from './locales.mjs';
-import { dependencyWidget, validateDependency } from './dependencies.mjs';
-import { loadExamples, renderExamples } from './examples.mjs';
+import { renderHome } from './home.mjs';
+import { validateDependency } from './dependencies.mjs';
+import { loadExamples } from './examples.mjs';
 import { generateTutorials } from './tutorials.mjs';
 import { generateTools } from './tools.mjs';
 import { loadProjectTemplate, renderProjectPage } from './project-pages.mjs';
@@ -70,18 +71,11 @@ const write = async (file, content) => {
   await mkdir(path.dirname(target), { recursive: true });
   if (await readFile(target, 'utf8').catch(() => null) !== content) await writeFile(target, content, 'utf8');
 };
-function withTutorialNavigation(html, href) {
-  if (html.includes('data-i18n="nav.tutorials"')) return html;
-  return html.replace(/(<a class="nav-link"[^>]*data-i18n="nav.directory")/, `<a class="nav-link" href="${href}" data-i18n="nav.tutorials">${esc(zh['nav.tutorials'])}</a>\n        $1`);
-}
 
-/* ------------------------------------------------------------------ */
-/* Home                                                                */
-/* ------------------------------------------------------------------ */
-
-let home = withTutorialNavigation(await readFile(path.join(root, 'index.html'), 'utf8'), './tutorials/index.html');
+// Reuse the rendered header and footer across detail and documentation pages.
+const home = await renderHome({ zh, projects, examples });
 const nestedLinks = html => html.replace(/href="([^\"]+)"/g, (match, href) => {
-  if (/^https?:/.test(href)) return match;
+  if (href === '#top' || /^https?:/.test(href)) return match;
   const destination = new URL(href, 'https://site.invalid/index.html');
   return `href="../${destination.pathname.slice(1)}${destination.search}${destination.hash}"`;
 });
@@ -90,51 +84,6 @@ const footer = nestedLinks(home.match(/<footer class="site-footer">[\s\S]*?<\/fo
 
 const byCategory = category => projects.filter(p => p.category === category);
 const byTag = tag => projects.filter(p => p.tags.includes(tag));
-
-function directionCard({ index, modifier, href, extra = '', kicker, glyph, titleKey, descriptionKey, metaKey, list }) {
-  return `<a class="direction-card ${modifier}" href="${href}"${extra} data-reveal>
-          <div class="direction-top"><span class="direction-kicker"><span class="domain-dot" aria-hidden="true"></span>${String(index).padStart(2, '0')} / ${kicker}</span><span class="direction-glyph" aria-hidden="true">${glyph}</span></div>
-          <h3 data-i18n="${titleKey}">${esc(zh[titleKey])}</h3>
-          <p data-i18n="${descriptionKey}">${esc(zh[descriptionKey])}</p>
-          <ul class="direction-list">${list.map(item => item.key ? `<li data-i18n="${item.key}">${esc(zh[item.key])}</li>` : `<li>${esc(item.text)}</li>`).join('')}</ul>
-          <div class="direction-foot"><span data-i18n="${metaKey}">${esc(zh[metaKey])}</span><span class="direction-arrow" aria-hidden="true">→</span></div>
-        </a>`;
-}
-
-const directionCards = [
-  directionCard({
-    index: 1, modifier: 'direction-java', href: './categories/general.html', kicker: 'JAVA',
-    glyph: '{ }', titleKey: 'direction.java.title', descriptionKey: 'direction.java.description', metaKey: 'direction.java.meta',
-    list: byCategory('general').map(project => ({ text: project.name }))
-  }),
-  directionCard({
-    index: 2, modifier: 'direction-minecraft', href: './categories/minecraft.html', kicker: 'MINECRAFT',
-    glyph: '[ ]', titleKey: 'direction.minecraft.title', descriptionKey: 'direction.minecraft.description', metaKey: 'direction.minecraft.meta',
-    list: byCategory('minecraft').map(project => ({ text: project.name }))
-  }),
-  directionCard({
-    index: 3, modifier: 'direction-tutorial', href: './tutorials/index.html', extra: ' id="tutorials"', kicker: 'TUTORIAL',
-    glyph: '( )', titleKey: 'direction.tutorial.title', descriptionKey: 'direction.tutorial.description', metaKey: 'direction.tutorial.meta',
-    list: [{ key: 'tutorial.chapter00.title' }]
-  }),
-  directionCard({
-    index: 4, modifier: 'direction-tools', href: './tools/index.html', extra: ' id="tools"', kicker: 'TOOLS',
-    glyph: 'Rx', titleKey: 'direction.tools.title', descriptionKey: 'direction.tools.description', metaKey: 'direction.tools.meta',
-    list: [{ key: 'tools.labOrder.title' }]
-  })
-].join('\n        ');
-
-const workCards = projects.map((project, index) => `<article class="work-card" data-project="${project.slug}" data-category="${project.category}" data-reveal>
-          <a href="./projects/${project.slug}.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>${String(index + 1).padStart(2, '0')} / ${project.category === 'general' ? 'JAVA' : 'FABRIC'}</span><span class="work-glyph" aria-hidden="true">${esc(project.glyph)}</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>${esc(project.heading)}</h3>
-            <p data-i18n="${project.summaryKey}">${esc(zh[project.summaryKey])}</p>
-            <ul class="tag-row">${project.tags.map(tag => `<li>${esc(tags[tag])}</li>`).join('')}</ul>
-          </a>
-        </article>`).join('\n        ');
-
-home = home.replace(/(<!-- directions:start -->)[\s\S]*?(<!-- directions:end -->)/, (_, start, end) => `${start}\n        ${directionCards}\n        ${end}`);
-home = home.replace(/(<!-- works:start -->)[\s\S]*?(<!-- works:end -->)/, (_, start, end) => `${start}\n        ${workCards}\n        ${end}`);
 
 /* ------------------------------------------------------------------ */
 /* Shared shells                                                       */
@@ -334,7 +283,7 @@ for (const project of projects) {
 /* Home, tutorials, 404 and the translation bundle                     */
 /* ------------------------------------------------------------------ */
 
-await write('index.html', translateHtml(home, zh));
+await write('index.html', home);
 await generateTutorials({ zh, write, header, footer });
 await generateTools({ zh, write, header, footer });
 let notFound = page('404.html', 'notFound.title', 'notFound.description', `${hero({

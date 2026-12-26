@@ -2,515 +2,485 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#faf9f5" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbfaf6" />
   <meta name="description" content="PiscesCup 的个人主页，包含 Java 开发库、Minecraft Fabric 模组与模组开发教程。" data-i18n-content="home.meta.description" />
   <title data-i18n="home.title">PiscesCup · Java 开发库、Minecraft 模组与开发教程</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/home.css" />
   <link rel="alternate" hreflang="zh-CN" href="./index.html?lang=zh-CN" />
   <link rel="alternate" hreflang="en" href="./index.html?lang=en" />
   <script src="./js/theme-boot.js"></script>
-  <script src="./js/intro-boot.js"></script>
   <script src="./js/translations.js" defer></script>
   <script src="./js/i18n.js" defer></script>
   <script src="./js/script.js" defer></script>
-  <script src="./js/intro.js" defer></script>
+  <script src="./js/clipboard.js" defer></script>
+  <script src="./js/spring.js" defer></script>
+  <script src="./js/home.js" defer></script>
 </head>
 <body data-page="home" id="top">
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-    <div class="intro-card">
-      <div class="intro-bar" aria-hidden="true">
-        <span class="workbench-dots"><i></i><i></i><i></i></span>
-        <span class="intro-bar-title">piscescup.boot</span>
-      </div>
-      <div class="intro-inner">
-        <h2 class="visually-hidden" id="intro-title" data-i18n="intro.label">开场动画</h2>
-        <p class="intro-line intro-line-1" aria-hidden="true">PISCESCUP / WORKSPACE</p>
-        <p class="intro-line intro-line-2" aria-hidden="true"><b class="intro-caret">&gt;</b> booting java 25 runtime <span>...... ok</span></p>
-        <p class="intro-line intro-line-3" aria-hidden="true"><b class="intro-caret">&gt;</b> loading minecraft fabric <span>..... ok</span></p>
-        <p class="intro-line intro-line-4" aria-hidden="true"><b class="intro-caret">&gt;</b> indexing tutorials &amp; docs <span>.... ok</span></p>
-        <p class="intro-line intro-prompt" aria-hidden="true"><b class="intro-caret">&gt;</b> press any key or click to enter<span class="intro-cursor"></span></p>
-      </div>
-    </div>
-    <button class="intro-skip" type="button" data-i18n="intro.skip">跳过开场</button>
-  </div>
-  <a class="skip-link" href="#directions" data-i18n="home.skip-link">跳到主要内容</a>
+  <a class="skip-link" href="#projects" data-i18n="home.skip-link">跳到主要内容</a>
   <header class="site-header">
-    <div class="nav-shell">
-      <a class="brand" href="#home" aria-label="PiscesCup 首页" data-i18n-aria-label="nav.brand"><span class="brand-mark" aria-hidden="true">P·</span><span class="brand-name">PiscesCup<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" type="button" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false" data-i18n-aria-label="nav.open"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="主导航" data-i18n-aria-label="nav.label">
-        <a class="nav-link is-active" href="#home" aria-current="location" data-i18n="nav.home">首页</a>
-        <a class="nav-link" href="#directions" data-i18n="nav.directions">方向</a>
+    <div id="home" class="nav-shell">
+      <a class="brand" href="#home" translate="no" aria-label="PiscesCup 首页" data-i18n-aria-label="nav.brand">PiscesCup<span>.</span></a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="展开导航" data-i18n-aria-label="nav.open">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h18M1 13h18"/></svg>
+      </button>
+      <nav id="site-nav" class="links" aria-label="主导航" data-i18n-aria-label="nav.label">
         <a class="nav-link" href="#projects" data-i18n="nav.projects">项目</a>
+        <a class="nav-link" href="#about" data-i18n="nav.about">关于我</a>
         <a class="nav-link" href="./tutorials/index.html" data-i18n="nav.tutorials">教程</a>
         <a class="nav-link" href="./tools/index.html" data-i18n="nav.tools">工具</a>
-        <a class="nav-link" href="./projects/index.html" data-i18n="nav.directory">目录</a>
-        <a class="nav-link" href="#about" data-i18n="nav.about">关于我</a>
-        <a class="nav-github" href="https://github.com/Piscescup" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
-      <div class="header-tools">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换明暗主题" data-i18n-aria-label="theme.toggle">
-          <svg class="icon-sun" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/></svg>
-          <svg class="icon-moon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 11.9A6.6 6.6 0 0 1 8.1 3.8a6.6 6.6 0 1 0 8.1 8.1Z"/></svg>
+      <a class="profile-link" href="https://github.com/Piscescup" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="settings">
+        <button type="button" data-language="zh-CN" aria-pressed="true" lang="zh-CN">中文</button>
+        <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label="切换明暗主题" data-i18n-aria-label="theme.toggle">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="moon" d="M16.2 11.9A6.6 6.6 0 0 1 8.1 3.8a6.6 6.6 0 1 0 8.1 8.1Z"/>
+            <g class="sun"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3"/></g>
+          </svg>
         </button>
-        <nav class="language-switch" aria-label="选择语言" data-i18n-aria-label="language.label">
-          <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="true">中文</button>
-          <button type="button" lang="en" data-language="en" aria-pressed="false">EN</button>
-        </nav>
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1">
-    <section class="home-hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span>OPEN SOURCE · JAVA 25 &amp; FABRIC</p>
-            <h1 class="hero-name" id="hero-title">PiscesCup<span>.</span></h1>
-            <p class="hero-tagline" data-i18n="home.hero.tagline">我是 PiscesCup，主要写 Java 工具库和 Minecraft Fabric 模组。这里整理了我的开源项目、开发教程，以及一些顺手做的小工具。</p>
-            <div class="hero-actions">
-              <a class="button button-solid" href="#projects"><span data-i18n="home.hero.projects">浏览项目</span> <span aria-hidden="true">↗</span></a>
-              <a class="button" href="./tutorials/index.html"><span data-i18n="home.hero.tutorials">阅读教程</span> <span aria-hidden="true">→</span></a>
-            </div>
-            <p class="hero-footnote" data-i18n="home.hero.hint">支持 Java 21 / 25 · Minecraft Fabric 1.21.4 – 26.3</p>
+  <main id="main">
+    <section class="hero" data-cover="mc-wiki" aria-label="精选项目" data-i18n-aria-label="home.featured">
+      <a class="slide current" href="./projects/mc-wiki.html" data-feature="mc-wiki" data-category="minecraft">
+        <span class="poster" aria-hidden="true" translate="no"><span class="command"><span>/</span>wik<span>i</span></span></span>
+        <span class="caption">
+          <strong translate="no">MC Wiki</strong>
+          <span data-i18n="home.short.mc-wiki">在游戏内搜索和阅读中英文 Minecraft Wiki。</span>
+        </span>
+      </a>
+      <a class="slide" href="./projects/linq-for-java.html" data-feature="linq-for-java" data-category="general" aria-hidden="true" tabindex="-1">
+        <span class="poster" aria-hidden="true" translate="no"><span class="predicate">.where(…)</span></span>
+        <span class="caption">
+          <strong translate="no">LINQ for Java</strong>
+          <span data-i18n="home.short.linq-for-java">用链式查询筛选、排序和转换 Java 序列。</span>
+        </span>
+      </a>
+      <a class="slide" href="./projects/carpet-gui.html" data-feature="carpet-gui" data-category="minecraft" aria-hidden="true" tabindex="-1">
+        <span class="poster" aria-hidden="true" translate="no"><span class="switch">On<span>/</span><i>Off</i></span></span>
+        <span class="caption">
+          <strong translate="no">Carpet GUI</strong>
+          <span data-i18n="home.short.carpet-gui">在游戏里编辑 Carpet 规则，保存常用预设。</span>
+        </span>
+      </a>
+      <a class="slide" href="./projects/pcommon-lib.html" data-feature="pcommon-lib" data-category="general" aria-hidden="true" tabindex="-1">
+        <span class="poster" aria-hidden="true" translate="no"><span class="dependency">&lt;dependency&gt;</span></span>
+        <span class="caption">
+          <strong translate="no">pcommon-lib</strong>
+          <span data-i18n="home.short.pcommon-lib">按需引入文本、集合、时间等工具模块。</span>
+        </span>
+      </a>
+      <div class="pagination" role="group" aria-label="切换精选项目" data-i18n-aria-label="home.carousel" hidden>
+        <button type="button" id="previous" aria-label="上一个精选项目" data-i18n-aria-label="home.previous">
+          <svg width="25" height="20" viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M27 10H2m8 8-8-8 8-8"/></svg>
+        </button>
+        <span class="position" aria-hidden="true"><span id="page">01</span><span>/</span><span id="total">04</span></span>
+        <button type="button" id="next" aria-label="下一个精选项目" data-i18n-aria-label="home.next">
+          <svg width="25" height="20" viewBox="0 0 28 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10h25m-8-8 8 8-8 8"/></svg>
+        </button>
+      </div>
+      <output class="visually-hidden" id="announcement"></output>
+    </section>
+    <h1 id="directions" class="wrap intro"><span data-i18n="home.intro.java">我写 Java 开发库，</span><span data-i18n="home.intro.minecraft">也为 Minecraft 做模组。</span></h1>
+    <section id="projects" aria-label="开源项目" data-i18n-aria-label="home.projects.title" tabindex="-1">
+      <div class="rail">
+        <div class="wrap controls">
+          <div class="filters" role="group" aria-label="按分类筛选项目" data-i18n-aria-label="home.filter.label" hidden>
+            <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="home.filter.all">全部</span><sup>12</sup></button>
+            <button type="button" data-filter="general" aria-pressed="false"><span data-i18n="home.filter.general">Java 开发库</span><sup>3</sup></button>
+            <button type="button" data-filter="minecraft" aria-pressed="false"><span data-i18n="home.filter.minecraft">Minecraft</span><sup>9</sup></button>
+            <span class="indicator" aria-hidden="true"></span>
           </div>
-          <aside class="hero-shell" aria-label="工作台概览" data-i18n-aria-label="home.hero.workspace" data-hero-showcase>
-            <div class="shell-body">
-              <div class="shell-sidebar">
-                <div class="shell-chrome" aria-hidden="true">
-                  <span class="workbench-dots workbench-dots-color"><i></i><i></i><i></i></span>
-                  <span class="shell-chrome-tag">&lt;/&gt;</span>
-                </div>
-                <nav class="shell-groups" aria-label="四个方向" data-i18n-aria-label="home.hero.topicsLabel">
-                  <p class="shell-group-label" data-i18n="direction.java.title">Java 开发库</p>
-                  <a class="shell-item is-active" href="./projects/linq-for-java.html" data-preview-trigger="linq-for-java" data-domain="java"><span class="idx-dot" aria-hidden="true"></span><span>LINQ for Java</span></a>
-                  <a class="shell-item" href="./projects/commons-lib.html" data-preview-trigger="commons-lib" data-domain="java"><span class="idx-dot" aria-hidden="true"></span><span>Commons Lib</span></a>
-                  <p class="shell-group-label" data-i18n="direction.minecraft.title">Minecraft 模组</p>
-                  <a class="shell-item" href="./projects/mc-wiki.html" data-preview-trigger="mc-wiki" data-domain="minecraft"><span class="idx-dot" aria-hidden="true"></span><span>MC Wiki</span></a>
-                  <a class="shell-item" href="./projects/piscescup-easy.html" data-preview-trigger="piscescup-easy" data-domain="minecraft"><span class="idx-dot" aria-hidden="true"></span><span>Pisces Cup Easy</span></a>
-                  <a class="shell-item" href="./projects/more-advancements.html" data-preview-trigger="more-advancements" data-domain="minecraft"><span class="idx-dot" aria-hidden="true"></span><span>More Advancements</span></a>
-                  <a class="shell-item" href="./projects/pc-develop-lib.html" data-preview-trigger="pc-develop-lib" data-domain="minecraft"><span class="idx-dot" aria-hidden="true"></span><span>PC Develop Lib</span></a>
-                  <p class="shell-group-label" data-i18n="direction.tutorial.title">模组开发教程</p>
-                  <a class="shell-item" href="./tutorials/chapter-00.html" data-preview-trigger="chapter-00" data-domain="tutorial"><span class="idx-dot" aria-hidden="true"></span><span>Chapter 00</span></a>
-                  <p class="shell-group-label" data-i18n="direction.tools.title">常用工具</p>
-                  <a class="shell-item" href="./tools/lab-order.html" data-preview-trigger="lab-order" data-domain="tool"><span class="idx-dot" aria-hidden="true"></span><span data-i18n="tools.labOrder.title">实验室药品订购</span></a>
-                </nav>
-                <div class="shell-profile">
-                  <img class="shell-avatar" src="./assets/avatar.jpg" alt="PiscesCup 的 GitHub 头像" width="28" height="28" data-i18n-alt="home.profile.avatar" />
-                  <span class="shell-handle">PiscesCup</span>
-                  <span class="shell-badge">2026</span>
-                </div>
-              </div>
-              <div class="shell-stage">
-                <div class="shell-panel is-active" data-shell-panel="linq-for-java">
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>piscescup</b> / linq-for-java</span>
-                    <span class="shell-env" translate="no">Java 25 · Enumerable</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="home.linq.summary">受 .NET LINQ 启发的 Java 25 序列查询库，支持筛选、投影、排序、分组与连接，并提供 int、long、double 专用序列。</p>
-                  <p class="shell-status-line" translate="no">StudentQuery.java · Deferred Execution</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate"><span class="tok-k">var</span> topNames = <span class="tok-t">Linq</span>.<span class="tok-f">of</span>(students)
-    .<span class="tok-f">where</span>(s -&gt; s.score() &gt;= 80)
-    .<span class="tok-f">orderByDescending</span>(<span class="tok-t">Student</span>::score)
-    .<span class="tok-f">select</span>(<span class="tok-t">Student</span>::name)
-    .<span class="tok-f">toList</span>();
-<span class="tok-c">// Output: [Alice, Charlie]</span></code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">io.github.piscescup:linq-for-java:1.0.0</span>
-                    <a class="shell-open" href="./projects/linq-for-java.html"><span data-i18n="project.explore">项目介绍</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="commons-lib" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>piscescup</b> / commons-lib</span>
-                    <span class="shell-env" translate="no">Java 21 · Maven Central</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="commons-lib.summary">基于 Java 21 的通用工具库，提供字符串与数组处理、参数校验、区间、元组及扩展函数接口等可复用组件。</p>
-                  <p class="shell-status-line" translate="no">IntervalChecks.java · v1.1.6 Published</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate"><span class="tok-t">IntInterval</span> range = <span class="tok-t">IntInterval</span>.<span class="tok-f">of</span>(
-    1, 10, <span class="tok-t">IntervalType</span>.CLOSED_OPEN_INTERVAL);
-<span class="tok-t">String</span> name = <span class="tok-t">StringUtils</span>.<span class="tok-f">toUpperCamel</span>(<span class="tok-s">"player_inventory"</span>);
-<span class="tok-t">Counter</span> counter = <span class="tok-t">Counter</span>.<span class="tok-f">atomic</span>();
-<span class="tok-c">// range.contains(1) =&gt; true · "PlayerInventory"</span></code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">io.github.piscescup:commons-lib:1.1.6</span>
-                    <a class="shell-open" href="./projects/commons-lib.html"><span data-i18n="project.explore">项目介绍</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="mc-wiki" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>piscescup</b> / mc-wiki</span>
-                    <span class="shell-env" translate="no">Fabric · Client Mod</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="mc-wiki.summary">查资料不用再切出游戏了：在聊天框输入一条命令，就能直接在游戏里搜索并阅读中英文 Minecraft Wiki。</p>
-                  <p class="shell-status-line" translate="no">MediaWiki API · MCEF Modern Browser</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate"><span class="tok-k">/mc-wiki</span> mobs pig
-<span class="tok-k">/wiki</span> structures village
-<span class="tok-k">/mc-wiki</span> settings lang set <span class="tok-s">zh_cn</span>
-
-<span class="tok-f">✓</span> Resolved entry in-game via MCEF Modern
-<span class="tok-c"># Supports en_us &amp; zh_cn · Client-side only</span></code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">Fabric API · MCEF Modern</span>
-                    <a class="shell-open" href="./projects/mc-wiki.html"><span data-i18n="project.explore">项目介绍</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="piscescup-easy" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>piscescup</b> / piscescup-easy</span>
-                    <span class="shell-env" translate="no">Fabric · Server Mod</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="piscescup-easy.summary">我给自己的服务器写的管理小帮手：白名单、OP 和封禁都收进一套统一的命令里，反馈支持中英文。</p>
-                  <p class="shell-status-line" translate="no">Unified Server Administration Commands</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate"><span class="tok-k">/pc_easy</span> whitelist add <span class="tok-s">TestPlayer</span>
-<span class="tok-k">/pc_easy</span> setting lang set <span class="tok-s">zh_cn</span>
-
-<span class="tok-f">✓</span> Whitelist, OP &amp; ban commands unified
-<span class="tok-c"># Available on Modrinth &amp; CurseForge</span></code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">Modrinth · CurseForge</span>
-                    <a class="shell-open" href="./projects/piscescup-easy.html"><span data-i18n="project.explore">项目介绍</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="more-advancements" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>piscescup</b> / more-advancements</span>
-                    <span class="shell-env" translate="no">Fabric · Advancements</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="more-advancements.summary">原版进度做完总觉得不过瘾，所以我加了一批新的：维度探索、日常活动，还有几个有点刁钻的挑战。</p>
-                  <p class="shell-status-line" translate="no">src/main/generated · 5 Themed Categories</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate">categories: [ <span class="tok-s">"adventure"</span>, <span class="tok-s">"end"</span>, <span class="tok-s">"husbandry"</span>,
-              <span class="tok-s">"minecraft"</span>, <span class="tok-s">"nether"</span> ]
-locales:    [ <span class="tok-s">"zh_cn.json"</span>, <span class="tok-s">"en_us.json"</span> ]
-
-<span class="tok-f">✓</span> Challenges: mob heads, spyglass, chorus fruit</code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">Minecraft Fabric · Bilingual</span>
-                    <a class="shell-open" href="./projects/more-advancements.html"><span data-i18n="project.explore">项目介绍</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="pc-develop-lib" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>piscescup</b> / pc-develop-lib-v2</span>
-                    <span class="shell-env" translate="no">Java 25 · Fabric Lib</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="pc-develop-lib.summary">面向 Minecraft Fabric 的模组开发基础库，提供内容注册、语言数据生成与标签数据生成等可复用模块。</p>
-                  <p class="shell-status-line" translate="no">PCDevelopLibDataGenerator.java</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate"><span class="tok-c">// Reusable Fabric modding modules</span>
-register: items, blocks, itemGroups, POIs, villagers
-datagen:  <span class="tok-t">LanguageFactory</span>(zh_cn, en_us)
-          <span class="tok-t">TagProvider</span>(itemTags, poiTypeTags)</code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">Java 25 · MC 1.21.10 · Fabric</span>
-                    <a class="shell-open" href="./projects/pc-develop-lib.html"><span data-i18n="project.explore">项目介绍</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="chapter-00" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>tutorials</b> / chapter-00</span>
-                    <span class="shell-env" translate="no">MC 26.3 · JDK 25</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="tutorial.chapter00.description">配置 JDK 25 与 IntelliJ IDEA，基于官方模板创建 Fabric 工程，并解析项目结构与基础工具类。</p>
-                  <p class="shell-status-line" translate="no">VocabularySparkModReferences.java · 28 References</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate"><span class="tok-k">./gradlew</span> runClient
-
-<span class="tok-t">Identifier</span> tex = <span class="tok-t">VocabularySparkModReferences</span>
-    .<span class="tok-f">fromPath</span>(<span class="tok-s">"textures/gui/dictionary.png"</span>);
-<span class="tok-c">// vocabulary-spark:textures/gui/dictionary.png</span></code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">Minecraft 26.3 · IDEA 2026.3</span>
-                    <a class="shell-open" href="./tutorials/chapter-00.html"><span data-i18n="home.hero.tutorials">阅读教程</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-
-                <div class="shell-panel" data-shell-panel="lab-order" hidden>
-                  <div class="shell-stage-head">
-                    <span class="shell-repo" translate="no"><b>tools</b> / lab-order</span>
-                    <span class="shell-env" translate="no">Browser · Excel (.xlsx)</span>
-                  </div>
-                  <p class="shell-bubble" data-i18n="tools.labOrder.summary">按日期登记实验室每日药品订购清单，支持药剂名称、单位、数量与订购人管理，并一键导出标准 Excel (.xlsx) 文件。</p>
-                  <p class="shell-status-line" translate="no">Daily Auto-Date · Zero-Dependency OOXML Export</p>
-                  <pre class="shell-code" tabindex="0"><code translate="no" class="notranslate">date:    <span class="tok-t">today()</span>  <span class="tok-c">// auto-updates daily</span>
-fields:  [ <span class="tok-s">"Name"</span>, <span class="tok-s">"Unit"</span>, <span class="tok-s">"Quantity"</span>, <span class="tok-s">"Requester"</span> ]
-storage: <span class="tok-k">localStorage</span> · per-day ledger
-
-<span class="tok-f">✓</span> Export ready: Lab_Reagent_Order.xlsx</code></pre>
-                  <div class="shell-stage-foot">
-                    <span class="shell-coord" translate="no">Offline · LocalStorage · .xlsx</span>
-                    <a class="shell-open" href="./tools/lab-order.html"><span data-i18n="tools.open">打开工具</span> <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </aside>
+          <output id="result" class="visually-hidden"></output>
+          <div class="views" role="group" aria-label="切换视图" data-i18n-aria-label="home.layout" hidden>
+            <button type="button" data-view="gallery" aria-label="画廊" data-i18n-aria-label="home.gallery" aria-pressed="true">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>
+            </button>
+            <button type="button" data-view="list" aria-label="列表" data-i18n-aria-label="home.list" aria-pressed="false">
+              <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h20M0 9h20M0 16h20"/></svg>
+            </button>
+          </div>
+          <a class="catalog" href="./projects/index.html"><span data-i18n="home.directory">完整目录</span> <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="hero-tiles-wrap">
-          <p class="hero-tiles-heading" data-i18n="home.tiles.heading">悬浮预览或点击直达：</p>
-          <nav class="hero-tiles" aria-label="快捷入口" data-i18n-aria-label="home.tiles.label">
-            <a class="hero-tile is-active" href="./projects/linq-for-java.html" data-preview-trigger="linq-for-java" data-domain="java">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg></span>
-              <strong>LINQ for Java</strong>
-            </a>
-            <a class="hero-tile" href="./projects/commons-lib.html" data-preview-trigger="commons-lib" data-domain="java">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6c-2 0-3 1-3 3v1.5c0 1-1 1.5-2 1.5 1 0 2 .5 2 1.5V15c0 2 1 3 3 3M16 6c2 0 3 1 3 3v1.5c0 1 1 1.5 2 1.5-1 0-2 .5-2 1.5V15c0 2-1 3-3 3"/></svg></span>
-              <strong>Commons Lib</strong>
-            </a>
-            <a class="hero-tile" href="./projects/mc-wiki.html" data-preview-trigger="mc-wiki" data-domain="minecraft">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span>
-              <strong>MC Wiki</strong>
-            </a>
-            <a class="hero-tile" href="./projects/piscescup-easy.html" data-preview-trigger="piscescup-easy" data-domain="minecraft">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14h4"/></svg></span>
-              <strong>Pisces Cup Easy</strong>
-            </a>
-            <a class="hero-tile" href="./projects/more-advancements.html" data-preview-trigger="more-advancements" data-domain="minecraft">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19.1l1-5.8-4.2-4.1 5.9-.9Z"/></svg></span>
-              <strong>Advancements</strong>
-            </a>
-            <a class="hero-tile" href="./projects/pc-develop-lib.html" data-preview-trigger="pc-develop-lib" data-domain="minecraft">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg></span>
-              <strong>Develop Lib</strong>
-            </a>
-            <a class="hero-tile" href="./tutorials/chapter-00.html" data-preview-trigger="chapter-00" data-domain="tutorial">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg></span>
-              <strong data-i18n="home.tiles.tutorial">开发教程</strong>
-            </a>
-            <a class="hero-tile" href="./tools/lab-order.html" data-preview-trigger="lab-order" data-domain="tool">
-              <span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v6.2L5.3 17a2.4 2.4 0 0 0 2.05 3.6h9.3a2.4 2.4 0 0 0 2.05-3.6L14 9.2V3"/><path d="M8.5 3h7M7.8 14h8.4"/></svg></span>
-              <strong data-i18n="home.tiles.labOrder">药品订购</strong>
-            </a>
-          </nav>
-        </div>
+      </div>
+      <ol class="records gallery" id="records" role="list">
+        <li class="record" data-project="linq-for-java" data-category="general" data-span="7" data-filtered-span="4">
+          <div class="art poster" data-cover="linq-for-java" aria-hidden="true" translate="no"><span class="query">LINQ</span></div>
+          <span class="number" aria-hidden="true">01</span>
+          <h2><a class="open" href="./projects/linq-for-java.html" translate="no">LINQ for Java</a></h2>
+          <p class="summary" data-i18n="home.short.linq-for-java">用链式查询筛选、排序和转换 Java 序列。</p>
+          <span class="kind"><span translate="no">Java 25+</span> <span class="type" data-i18n="home.library">开发库</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/linq-for-java" target="_blank" rel="noopener noreferrer" class="source" aria-label="LINQ for Java · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="pcommon-lib" data-category="general" data-span="5" data-filtered-span="4">
+          <div class="art poster" data-cover="pcommon-lib" aria-hidden="true" translate="no"><span class="common">{<i>p</i>}</span></div>
+          <span class="number" aria-hidden="true">02</span>
+          <h2><a class="open" href="./projects/pcommon-lib.html" translate="no">pcommon-lib</a></h2>
+          <p class="summary" data-i18n="home.short.pcommon-lib">按需引入文本、集合、时间等工具模块。</p>
+          <span class="kind"><span translate="no">Java 25</span> <span class="type" data-i18n="home.library">开发库</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/pcommon-lib" target="_blank" rel="noopener noreferrer" class="source" aria-label="pcommon-lib · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="carpet-gui" data-category="minecraft" data-span="4" data-filtered-span="6">
+          <div class="art poster" data-cover="carpet-gui" aria-hidden="true" translate="no"><span class="carpet">Carpet <b>GUI</b></span></div>
+          <span class="number" aria-hidden="true">03</span>
+          <h2><a class="open" href="./projects/carpet-gui.html" translate="no">Carpet GUI</a></h2>
+          <p class="summary" data-i18n="home.short.carpet-gui">在游戏里编辑 Carpet 规则，保存常用预设。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/carpet-gui" target="_blank" rel="noopener noreferrer" class="source" aria-label="Carpet GUI · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="mc-wiki" data-category="minecraft" data-span="4" data-filtered-span="6">
+          <div class="art poster" data-cover="mc-wiki" aria-hidden="true" translate="no"><span class="languages">zh_cn<br>en_us</span></div>
+          <span class="number" aria-hidden="true">04</span>
+          <h2><a class="open" href="./projects/mc-wiki.html" translate="no">MC Wiki</a></h2>
+          <p class="summary" data-i18n="home.short.mc-wiki">在游戏内搜索和阅读中英文 Minecraft Wiki。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/mc-wiki-mod" target="_blank" rel="noopener noreferrer" class="source" aria-label="MC Wiki · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="more-advancements" data-category="minecraft" data-span="4" data-filtered-span="4">
+          <div class="art poster" data-cover="more-advancements" aria-hidden="true" translate="no"><span class="more">++</span></div>
+          <span class="number" aria-hidden="true">05</span>
+          <h2><a class="open" href="./projects/more-advancements.html" translate="no">More Advancements</a></h2>
+          <p class="summary" data-i18n="home.short.more-advancements">为冒险、农牧和维度探索增添新进度。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/More-Advancement-fabric-1.21.4" target="_blank" rel="noopener noreferrer" class="source" aria-label="More Advancements · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="piscescup-easy" data-category="minecraft" data-span="6" data-filtered-span="4">
+          <div class="art poster" data-cover="piscescup-easy" aria-hidden="true" translate="no"><span class="easy">/pc_easy</span></div>
+          <span class="number" aria-hidden="true">06</span>
+          <h2><a class="open" href="./projects/piscescup-easy.html" translate="no">Pisces Cup Easy</a></h2>
+          <p class="summary" data-i18n="home.short.piscescup-easy">用一组命令管理白名单、权限和封禁。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/pisces-cup-easy-fabric-1.21.4" target="_blank" rel="noopener noreferrer" class="source" aria-label="Pisces Cup Easy · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="commons-lib" data-category="general" data-span="6" data-filtered-span="4">
+          <div class="art poster" data-cover="commons-lib" aria-hidden="true" translate="no"><span class="interval">[1, 10)</span></div>
+          <span class="number" aria-hidden="true">07</span>
+          <h2><a class="open" href="./projects/commons-lib.html" translate="no">Commons Lib</a></h2>
+          <p class="summary" data-i18n="home.short.commons-lib">校验参数，处理区间、元组与字符串。</p>
+          <span class="kind"><span translate="no">Java 21</span> <span class="type" data-i18n="home.library">开发库</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/commons-lib" target="_blank" rel="noopener noreferrer" class="source" aria-label="Commons Lib · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="teamcraft" data-category="minecraft" data-span="4" data-filtered-span="4">
+          <div class="art poster" data-cover="teamcraft" aria-hidden="true" translate="no"><span class="team">@<i>a</i></span></div>
+          <span class="number" aria-hidden="true">08</span>
+          <h2><a class="open" href="./projects/teamcraft.html" translate="no">TeamCraft</a></h2>
+          <p class="summary" data-i18n="home.short.teamcraft">选定玩家，按人数或队伍数量自动分队。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/TeamCraft" target="_blank" rel="noopener noreferrer" class="source" aria-label="TeamCraft · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="clear-f3" data-category="minecraft" data-span="4" data-filtered-span="7">
+          <div class="art poster" data-cover="clear-f3" aria-hidden="true" translate="no"><span class="debug">F3</span></div>
+          <span class="number" aria-hidden="true">09</span>
+          <h2><a class="open" href="./projects/clear-f3.html" translate="no">Clear F3</a></h2>
+          <p class="summary" data-i18n="home.short.clear-f3">将 F3 调试信息分组对齐，逐行设置颜色。</p>
+          <span class="kind"><span translate="no">Fabric · NeoForge</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/clear-f3" target="_blank" rel="noopener noreferrer" class="source" aria-label="Clear F3 · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="calc-commands" data-category="minecraft" data-span="4" data-filtered-span="5">
+          <div class="art poster" data-cover="calc-commands" aria-hidden="true" translate="no"><span class="calc">64 × 27</span></div>
+          <span class="number" aria-hidden="true">10</span>
+          <h2><a class="open" href="./projects/calc-commands.html" translate="no">Calc Commands</a></h2>
+          <p class="summary" data-i18n="home.short.calc-commands">在聊天栏里计算材料用量、解方程或求导。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.mod">模组</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/calc-commands" target="_blank" rel="noopener noreferrer" class="source" aria-label="Calc Commands · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="pcmc-dev-lib" data-category="minecraft" data-span="7" data-filtered-span="6">
+          <div class="art poster" data-cover="pcmc-dev-lib" aria-hidden="true" translate="no"><span class="register">.register()</span></div>
+          <span class="number" aria-hidden="true">11</span>
+          <h2><a class="open" href="./projects/pcmc-dev-lib.html" translate="no">PCMC Develop Lib</a></h2>
+          <p class="summary" data-i18n="home.short.pcmc-dev-lib">用链式 API 注册内容，生成配方和交易数据。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.library">开发库</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/pcmc-dev-lib" target="_blank" rel="noopener noreferrer" class="source" aria-label="PCMC Develop Lib · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+        <li class="record" data-project="pc-develop-lib" data-category="minecraft" data-span="5" data-filtered-span="6">
+          <div class="art poster" data-cover="pc-develop-lib" aria-hidden="true" translate="no"><span class="version">V<sup>2</sup></span></div>
+          <span class="number" aria-hidden="true">12</span>
+          <h2><a class="open" href="./projects/pc-develop-lib.html" translate="no">PC Develop Lib · V2</a></h2>
+          <p class="summary" data-i18n="home.short.pc-develop-lib">复用内容注册、语言文件和标签生成逻辑。</p>
+          <span class="kind"><span translate="no">Fabric</span> <span class="type" data-i18n="home.library">开发库</span></span>
+          <div class="actions">
+            <a href="https://github.com/Piscescup/PiscesCup-Develop-Lib-Ver_2" target="_blank" rel="noopener noreferrer" class="source" aria-label="PC Develop Lib · V2 · GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            <span class="expand" aria-hidden="true">+</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title"><img src="./assets/avatar.jpg" width="42" height="42" loading="lazy" alt=""><span data-i18n="home.about.title">关于我</span></h2>
+      <div>
+        <p data-i18n="home.about.description">我是 PiscesCup，平时主要和 Java 以及 Minecraft Fabric 打交道。我喜欢把代码写得结构清晰，也习惯把踩过的坑整理成文档。</p>
+        <nav aria-label="按分类筛选项目" data-i18n-aria-label="home.filter.label">
+          <a href="./categories/general.html"><span data-i18n="home.filter.general">Java 开发库</span> <span aria-hidden="true">↗</span></a>
+          <a href="./categories/minecraft.html"><span data-i18n="home.filter.minecraft">Minecraft</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Piscescup?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="home.projects.repositories">查看全部仓库</span> <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
     </section>
-
-    <div class="section-band section-band-accent">
-      <section class="section directions" id="directions" aria-labelledby="directions-title">
-        <div class="section-head section-head-centered" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot"></span>FOUR DIRECTIONS</p>
-          <h2 id="directions-title" data-i18n="home.directions.title">四个方向</h2>
-          <p class="section-lead" data-i18n="home.directions.lead">这个站点主要分为四块：通用 Java 工具库、Minecraft Fabric 模组、系统的开发教程，以及几个打开就能用的在线小工具。</p>
-        </div>
-        <div class="direction-grid">
-          <!-- directions:start -->
-        <a class="direction-card direction-java" href="./categories/general.html" data-reveal>
-          <div class="direction-top"><span class="direction-kicker"><span class="domain-dot" aria-hidden="true"></span>01 / JAVA</span><span class="direction-glyph" aria-hidden="true">{ }</span></div>
-          <h3 data-i18n="direction.java.title">Java 开发库</h3>
-          <p data-i18n="direction.java.description">Commons Lib 提供常用数据结构与工具组件；LINQ for Java 为 Java 25 引入 .NET 风格的链式查询。</p>
-          <ul class="direction-list"><li>Commons Lib</li><li>LINQ for Java</li></ul>
-          <div class="direction-foot"><span data-i18n="direction.java.meta">2 个开发库 · Java 21+</span><span class="direction-arrow" aria-hidden="true">→</span></div>
-        </a>
-        <a class="direction-card direction-minecraft" href="./categories/minecraft.html" data-reveal>
-          <div class="direction-top"><span class="direction-kicker"><span class="domain-dot" aria-hidden="true"></span>02 / MINECRAFT</span><span class="direction-glyph" aria-hidden="true">[ ]</span></div>
-          <h3 data-i18n="direction.minecraft.title">Minecraft 模组</h3>
-          <p data-i18n="direction.minecraft.description">我在玩游戏、开服务器时做的一批模组：玩家管理、原版进度扩展、游戏内查 Wiki、Carpet 规则界面、队伍分配、F3 调试界面和聊天计算器，另外还有两个模组开发基础库。</p>
-          <ul class="direction-list"><li>PC Develop Lib · V2</li><li>Pisces Cup Easy</li><li>More Advancements</li><li>MC Wiki</li><li>PCMC Develop Lib</li><li>Carpet GUI</li><li>TeamCraft</li><li>Clear F3</li><li>Calc Commands</li></ul>
-          <div class="direction-foot"><span data-i18n="direction.minecraft.meta">9 个项目 · Fabric</span><span class="direction-arrow" aria-hidden="true">→</span></div>
-        </a>
-        <a class="direction-card direction-tutorial" href="./tutorials/index.html" id="tutorials" data-reveal>
-          <div class="direction-top"><span class="direction-kicker"><span class="domain-dot" aria-hidden="true"></span>03 / TUTORIAL</span><span class="direction-glyph" aria-hidden="true">( )</span></div>
-          <h3 data-i18n="direction.tutorial.title">模组开发教程</h3>
-          <p data-i18n="direction.tutorial.description">面向 Minecraft 26.3 与 JDK 25，系统讲解开发环境配置、IntelliJ IDEA 设置、项目文件结构与开发实践。</p>
-          <ul class="direction-list"><li data-i18n="tutorial.chapter00.title">开发环境配置</li></ul>
-          <div class="direction-foot"><span data-i18n="direction.tutorial.meta">Chapter 00 · 开发环境配置</span><span class="direction-arrow" aria-hidden="true">→</span></div>
-        </a>
-        <a class="direction-card direction-tools" href="./tools/index.html" id="tools" data-reveal>
-          <div class="direction-top"><span class="direction-kicker"><span class="domain-dot" aria-hidden="true"></span>04 / TOOLS</span><span class="direction-glyph" aria-hidden="true">Rx</span></div>
-          <h3 data-i18n="direction.tools.title">常用工具</h3>
-          <p data-i18n="direction.tools.description">面向日常科研与开发的轻量浏览器工具，纯本地运行且免登录，支持按日记录并导出标准文件。</p>
-          <ul class="direction-list"><li data-i18n="tools.labOrder.title">实验室药品订购</li></ul>
-          <div class="direction-foot"><span data-i18n="direction.tools.meta">1 个工具 · 持续补充</span><span class="direction-arrow" aria-hidden="true">→</span></div>
-        </a>
-        <!-- directions:end -->
-        </div>
-      </section>
-    </div>
-
-    <div class="section-band">
-      <section class="section works" id="projects" aria-labelledby="works-title">
-        <div class="section-head section-head-centered" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot"></span>SELECTED WORK</p>
-          <h2 id="works-title" data-i18n="home.projects.title">开源项目</h2>
-          <p class="section-lead" data-i18n="home.projects.description">每个项目都有独立的介绍页，包括功能概览、使用说明，以及文档或下载入口。</p>
-        </div>
-        <div class="works-controls" data-reveal>
-          <div class="work-filters" role="group" aria-label="按分类筛选项目" data-i18n-aria-label="home.filter.label" data-project-filters hidden>
-            <button type="button" data-filter="all" aria-pressed="true" data-i18n="home.filter.all">全部</button>
-            <button type="button" data-filter="minecraft" aria-pressed="false" data-i18n="home.filter.minecraft">Minecraft 模组</button>
-            <button type="button" data-filter="general" aria-pressed="false" data-i18n="home.filter.general">Java 开发库</button>
-          </div>
-        </div>
-        <div class="work-grid">
-          <!-- works:start -->
-        <article class="work-card" data-project="pc-develop-lib" data-category="minecraft" data-reveal>
-          <a href="./projects/pc-develop-lib.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>01 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ lib ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>PC Develop Lib · V2</h3>
-            <p data-i18n="pc-develop-lib.summary">面向 Minecraft Fabric 的模组开发基础库，提供内容注册、语言数据生成与标签数据生成等可复用模块。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="piscescup-easy" data-category="minecraft" data-reveal>
-          <a href="./projects/piscescup-easy.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>02 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ whitelist ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>Pisces Cup Easy</h3>
-            <p data-i18n="piscescup-easy.summary">我给自己的服务器写的管理小帮手：白名单、OP 和封禁都收进一套统一的命令里，反馈支持中英文。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="more-advancements" data-category="minecraft" data-reveal>
-          <a href="./projects/more-advancements.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>03 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ advancements ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>More Advancements</h3>
-            <p data-i18n="more-advancements.summary">原版进度做完总觉得不过瘾，所以我加了一批新的：维度探索、日常活动，还有几个有点刁钻的挑战。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="mc-wiki" data-category="minecraft" data-reveal>
-          <a href="./projects/mc-wiki.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>04 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ wiki ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>MC Wiki</h3>
-            <p data-i18n="mc-wiki.summary">查资料不用再切出游戏了：在聊天框输入一条命令，就能直接在游戏里搜索并阅读中英文 Minecraft Wiki。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="commons-lib" data-category="general" data-reveal>
-          <a href="./projects/commons-lib.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>05 / JAVA</span><span class="work-glyph" aria-hidden="true">{ commons }</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>Commons Lib</h3>
-            <p data-i18n="commons-lib.summary">基于 Java 21 的通用工具库，提供字符串与数组处理、参数校验、区间、元组及扩展函数接口等可复用组件。</p>
-            <ul class="tag-row"><li>Java</li><li>Library</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="linq-for-java" data-category="general" data-reveal>
-          <a href="./projects/linq-for-java.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>06 / JAVA</span><span class="work-glyph" aria-hidden="true">( linq )</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>LINQ for Java</h3>
-            <p data-i18n="home.linq.summary">受 .NET LINQ 启发的 Java 25 序列查询库，支持筛选、投影、排序、分组与连接，并提供 int、long、double 专用序列。</p>
-            <ul class="tag-row"><li>Java</li><li>Java 25</li><li>Library</li><li>LINQ</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="pcmc-dev-lib" data-category="minecraft" data-reveal>
-          <a href="./projects/pcmc-dev-lib.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>07 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ pcmc ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>PCMC Develop Lib</h3>
-            <p data-i18n="pcmc-dev-lib.summary">面向 Minecraft Fabric 的模组开发基础库，以链式 API 注册物品、方块、标签、配方与村民交易，并生成对应的语言与数据文件。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="carpet-gui" data-category="minecraft" data-reveal>
-          <a href="./projects/carpet-gui.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>08 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ carpet ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>Carpet GUI</h3>
-            <p data-i18n="carpet-gui.summary">用图形界面管理 Carpet 规则：搜索、编辑，并把常用规则整理成可保存、可分享的预设。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="teamcraft" data-category="minecraft" data-reveal>
-          <a href="./projects/teamcraft.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>09 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ team ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>TeamCraft</h3>
-            <p data-i18n="teamcraft.summary">一键给玩家分队：用界面或命令选人、设规则，按人数或队伍数自动分配，顺序或随机都行。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="clear-f3" data-category="minecraft" data-reveal>
-          <a href="./projects/clear-f3.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>10 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ f3 ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>Clear F3</h3>
-            <p data-i18n="clear-f3.summary">把 F3 调试信息整理成分组面板，行与行对齐、每一行颜色都能自定义，看坐标和渲染信息更清楚。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <article class="work-card" data-project="calc-commands" data-category="minecraft" data-reveal>
-          <a href="./projects/calc-commands.html">
-            <div class="work-top"><span class="work-kicker"><span class="domain-dot" aria-hidden="true"></span>11 / FABRIC</span><span class="work-glyph" aria-hidden="true">[ calc ]</span><span class="work-arrow" aria-hidden="true">↗</span></div>
-            <h3>Calc Commands</h3>
-            <p data-i18n="calc-commands.summary">在聊天栏里直接算数：从方块堆叠到代数、微积分，还能把结果换算成潜影盒、组和个。</p>
-            <ul class="tag-row"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
-          </a>
-        </article>
-        <!-- works:end -->
-        </div>
-        <div class="works-banner" data-reveal>
-          <p data-i18n="home.projects.more">更多开源项目与最新开发进展，请访问 GitHub 仓库。</p>
-          <div class="works-banner-actions">
-            <a class="button" href="./projects/index.html"><span data-i18n="home.projects.directory">全部项目</span> <span aria-hidden="true">→</span></a>
-            <a class="button button-solid" href="https://github.com/Piscescup?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="home.projects.repositories">查看全部仓库</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="section-band section-band-accent">
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="section-narrow about-split" data-reveal>
-          <div class="about-intro">
-            <div class="about-header">
-              <img class="about-avatar" src="./assets/avatar.jpg" alt="PiscesCup 的 GitHub 头像" width="72" height="72" data-i18n-alt="home.profile.avatar" />
-              <div>
-                <h2 id="about-title" data-i18n="home.about.title">关于我</h2>
-                <p class="about-name">PiscesCup · Java &amp; Fabric</p>
-              </div>
-            </div>
-            <p data-i18n="home.about.description">我是 PiscesCup，平时主要和 Java 以及 Minecraft Fabric 打交道。我喜欢把代码写得结构清晰，也习惯把踩过的坑整理成文档。</p>
-            <p data-i18n="home.about.detail">最近主要在研究 Java 25 和新版 Fabric，同时持续更新这里的项目说明、教程和小工具。如果使用中遇到问题或有新想法，欢迎到对应仓库提 Issue。</p>
-            <div class="about-actions">
-              <a class="button button-solid" href="https://github.com/Piscescup" target="_blank" rel="noopener noreferrer"><span data-i18n="home.about.github">访问 GitHub</span> <span aria-hidden="true">↗</span></a>
-              <a class="button" href="./projects/index.html"><span data-i18n="home.projects.directory">全部项目</span> <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div>
-            <dl class="about-facts">
-              <div><dt data-i18n="home.about.language">语言</dt><dd>Java</dd></div>
-              <div><dt data-i18n="home.about.platform">平台</dt><dd>Minecraft · Fabric</dd></div>
-              <div><dt data-i18n="home.about.focus">方向</dt><dd data-i18n="home.about.focusValue">开发库 · 模组 · 教程 · 工具</dd></div>
-            </dl>
-            <nav class="about-quick-links" aria-label="快捷入口" data-i18n-aria-label="home.tiles.label">
-              <a href="./projects/index.html"><span data-i18n="catalog.heading">项目目录</span><span aria-hidden="true">→</span></a>
-              <a href="./tutorials/index.html"><span data-i18n="tutorial.title">Fabric 模组开发教程</span><span aria-hidden="true">→</span></a>
-              <a href="./tools/index.html"><span data-i18n="tools.heading">常用工具</span><span aria-hidden="true">→</span></a>
-              <a href="./javadoc/commons-lib.html"><span>Commons Lib · Javadoc</span><span aria-hidden="true">→</span></a>
-            </nav>
-          </div>
-        </div>
-      </section>
-    </div>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand-col">
-        <a class="footer-brand" href="#home">PiscesCup<span>.</span></a>
-        <p class="footer-motto" data-i18n="footer.motto">整理开源项目，沉淀技术实践。</p>
-      </div>
-      <nav class="footer-nav" aria-label="页脚导航" data-i18n-aria-label="footer.navLabel">
-        <p class="footer-col-title" data-i18n="footer.pages">页面</p>
-        <a href="#directions" data-i18n="nav.directions">方向</a>
-        <a href="#projects" data-i18n="nav.projects">项目</a>
-        <a href="./tutorials/index.html" data-i18n="nav.tutorials">教程</a>
-        <a href="./tools/index.html" data-i18n="nav.tools">工具</a>
+    <div class="foot">
+      <a class="author" href="#about">© <span id="year">2026</span> PiscesCup</a>
+      <nav aria-label="页脚导航" data-i18n-aria-label="footer.navLabel">
+        <a href="#about" data-i18n="nav.about">关于我</a>
+        <a id="tutorials" href="./tutorials/index.html" data-i18n="nav.tutorials">教程</a>
+        <a id="tools" href="./tools/index.html" data-i18n="nav.tools">工具</a>
         <a href="./projects/index.html" data-i18n="nav.directory">目录</a>
+        <a href="#top"><span data-i18n="footer.top">回到顶部</span> <span aria-hidden="true">↑</span></a>
       </nav>
-      <div class="footer-meta">
-        <p class="footer-col-title" data-i18n="footer.contact">联系</p>
-        <a href="https://github.com/Piscescup" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <p class="mono">PLAIN HTML · CSS · JS</p>
-        <p>© <span id="year">2026</span> PiscesCup</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>PISCESCUP / WORKSPACE</span>
-      <a class="back-top" href="#home"><span data-i18n="footer.top">回到顶部</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <dialog id="detail" aria-labelledby="detail-name">
+    <div class="sheet">
+      <div class="detail-head">
+        <div class="folio"><span id="detail-number"></span><span aria-hidden="true">/</span><span id="detail-kind"></span></div>
+        <button type="button" class="close" aria-label="关闭详情" data-i18n-aria-label="home.close" autofocus>×</button>
+      </div>
+      <div class="detail-content">
+        <h2 id="detail-name" translate="no"></h2>
+        <div id="detail-body"></div>
+      </div>
+    </div>
+  </dialog>
+  <aside class="tweaks" aria-labelledby="tweaks-title" hidden>
+    <div>
+      <h2 id="tweaks-title" data-i18n="home.tweaks">显示设置</h2>
+      <button type="button" class="close" aria-label="关闭显示设置" data-i18n-aria-label="home.tweaks.close">×</button>
+    </div>
+    <button type="button" data-theme-toggle aria-pressed="false"><span data-i18n="home.tweaks.dark">深色模式</span><span class="toggle" aria-hidden="true"></span></button>
+    <label><span data-i18n="home.tweaks.density">项目间距</span>
+      <select id="density">
+        <option value="standard" data-i18n="home.tweaks.standard">标准</option>
+        <option value="compact" data-i18n="home.tweaks.compact">紧凑</option>
+        <option value="relaxed" data-i18n="home.tweaks.relaxed">宽松</option>
+      </select>
+    </label>
+  </aside>
+  <template data-detail="linq-for-java">
+    <p class="lead" data-i18n="linq.lead">受 .NET LINQ 启发，为 Java 25 集合与序列提供支持延迟执行的链式查询操作。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/linq-for-java" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="./javadoc/linq-for-java.html">Javadoc</a>
+      <a href="./projects/linq-for-java.html#getting-started"><span data-i18n="home.maven">Maven 配置</span></a>
+    </div>
+    <section class="evidence">
+      <div class="code-heading"><h3 translate="no">StudentQuery.java</h3><button type="button" data-copy data-i18n="home.code.copy" aria-live="polite">复制代码</button></div>
+      <div class="example"><pre tabindex="0" translate="no"><code>var names = Linq.of(
+        new Student(&quot;Alice&quot;, 92),
+        new Student(&quot;Bob&quot;, 75),
+        new Student(&quot;Charlie&quot;, 88)
+    )
+    .where(student -&gt; student.score() &gt;= 80)
+    .orderByDescending(Student::score)
+    .select(Student::name)
+    .toList();</code></pre></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="linq.features.filter">筛选与投影</li><li data-i18n="linq.features.order">排序与分组</li><li data-i18n="linq.features.join">连接与集合</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 25+</dd></div><div><dt data-i18n="linq.version">仓库版本</dt><dd>1.0.0</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/linq-for-java.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="pcommon-lib">
+    <p class="lead" data-i18n="pcommon-lib.lead">一个面向 Java 25 的模块化工具库。可以单独引入文本、集合或时间模块，也可以一次引入全部功能。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/pcommon-lib" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="./projects/pcommon-lib.html#getting-started"><span data-i18n="home.maven">Maven 配置</span></a>
+    </div>
+    <section class="evidence">
+      <div class="code-heading"><h3 translate="no">Maven · pom.xml</h3><button type="button" data-copy data-i18n="home.code.copy" aria-live="polite">复制代码</button></div>
+      <div class="example"><pre tabindex="0" translate="no"><code>&lt;dependency&gt;
+    &lt;groupId&gt;io.github.piscescup&lt;/groupId&gt;
+    &lt;artifactId&gt;pcommon-lib&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre></div><p data-i18n="home.sourceBuild">使用这份配置前，请先在源码仓库根目录运行 mvn clean install。</p>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="pcommon-lib.features.1.title">按模块引入</li><li data-i18n="pcommon-lib.features.2.title">无第三方运行时依赖</li><li data-i18n="pcommon-lib.features.3.title">用 BOM 统一版本</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 25</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Java</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/pcommon-lib.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="carpet-gui">
+    <p class="lead" data-i18n="carpet-gui.lead">不用再背 Carpet 命令：在游戏里直接浏览和修改规则，还能把一组规则存成预设，换个存档或服务器一键套用。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/carpet-gui" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Piscescup/carpet-gui/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.screenshot">游戏内截图</h3>
+      <div class="example"><a href="./assets/piscescup-brand/carpet-gui-screen.png" target="_blank" rel="noopener noreferrer"><img src="./assets/piscescup-brand/carpet-gui-screen.png" width="1920" height="991" alt="Carpet 规则与预设首页" data-i18n-alt="home.screenshot.carpet-gui"></a></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="carpet-gui.features.1.title">查找与编辑</li><li data-i18n="carpet-gui.features.2.title">规则组与提交记录</li><li data-i18n="carpet-gui.features.3.title">预设与应用预览</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 21 / 25</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div><div><dt data-i18n="mc-wiki.dependencies">所需依赖</dt><dd>Fabric API · Carpet · TCDCommons</dd></div><div><dt data-i18n="mc-wiki.versions">支持的游戏版本</dt><dd>1.21.1 – 26.3</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/carpet-gui.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="mc-wiki">
+    <p class="lead" data-i18n="mc-wiki.lead">玩的时候总要切出去查合成表和生物资料，于是我做了这个模组：一条命令搜索 Wiki，结果直接在游戏里打开，中英文随时切换。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/mc-wiki-mod" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/mc-wiki-mod/files" target="_blank" rel="noopener noreferrer">CurseForge <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Piscescup/mc-wiki-mod/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.screenshot">游戏内截图</h3>
+      <div class="example"><a href="./assets/piscescup-brand/mc-wiki-screen.png" target="_blank" rel="noopener noreferrer"><img src="./assets/piscescup-brand/mc-wiki-screen.png" width="1920" height="991" alt="在游戏中浏览猪的 Wiki 条目" data-i18n-alt="home.screenshot.mc-wiki"></a></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="mc-wiki.features.search.title">分类搜索</li><li data-i18n="mc-wiki.features.browser.title">游戏内阅读</li><li data-i18n="mc-wiki.features.language.title">中英文 Wiki</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div><div><dt data-i18n="mc-wiki.side">运行端</dt><dd><span data-i18n="mc-wiki.client">仅客户端</span></dd></div><div><dt data-i18n="mc-wiki.dependencies">所需依赖</dt><dd>Fabric API · MCEF Modern</dd></div><div><dt data-i18n="mc-wiki.versions">支持的游戏版本</dt><dd><span data-i18n="mc-wiki.versionHelp">以下载平台的文件标注为准</span></dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/mc-wiki.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="more-advancements">
+    <p class="lead" data-i18n="more-advancements.lead">在原版进度之外，给冒险、农牧、下界和末地都加了些新目标，让每次开新存档都有新东西可以追。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/More-Advancement-fabric-1.21.4" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <span data-i18n="home.missingDownload">[下载链接待确认]</span>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.preview">项目预览</h3>
+      <div class="example"><div class="placeholder"><span translate="no">More Advancements</span><span data-i18n="home.missingScreen">[项目截图待补]</span></div></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="more-advancements.features.1.title">主题进度</li><li data-i18n="more-advancements.features.2.title">挑战目标</li><li data-i18n="more-advancements.features.3.title">中英文支持</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/more-advancements.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="piscescup-easy">
+    <p class="lead" data-i18n="piscescup-easy.lead">管服务器时，白名单、OP、封禁各有各的命令，记起来很麻烦。于是我把它们统一到了 /pc_easy 下面，日常管理一条命令就够了。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/pisces-cup-easy-fabric-1.21.4" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://modrinth.com/mod/pc-easy-server-manage/versions" target="_blank" rel="noopener noreferrer">Modrinth <span aria-hidden="true">↗</span></a>
+      <a href="https://www.curseforge.com/minecraft/mc-mods/piscescup-easy-manager/files" target="_blank" rel="noopener noreferrer">CurseForge <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.screenshot">游戏内截图</h3>
+      <div class="example"><a href="./assets/piscescup-brand/pc-easy-screen.png" target="_blank" rel="noopener noreferrer"><img src="./assets/piscescup-brand/pc-easy-screen.png" width="1920" height="1032" alt="在聊天栏确认加入白名单" data-i18n-alt="home.screenshot.piscescup-easy"></a></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="piscescup-easy.features.1.title">白名单管理</li><li data-i18n="piscescup-easy.features.2.title">权限与封禁</li><li data-i18n="piscescup-easy.features.3.title">语言设置</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/piscescup-easy.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="commons-lib">
+    <p class="lead" data-i18n="commons-lib.lead">面向 Java 21 的轻量通用工具库，整合数据校验、常用数据结构与扩展函数式编程组件。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/commons-lib" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="./javadoc/commons-lib.html">Javadoc</a>
+      <a href="./projects/commons-lib.html#getting-started"><span data-i18n="home.maven">Maven 配置</span></a>
+    </div>
+    <section class="evidence">
+      <div class="code-heading"><h3 translate="no">IntervalChecks.java</h3><button type="button" data-copy data-i18n="home.code.copy" aria-live="polite">复制代码</button></div>
+      <div class="example"><pre tabindex="0" translate="no"><code>IntInterval range = IntInterval.of(1, 10, IntervalType.CLOSED_OPEN_INTERVAL);
+
+boolean containsOne = range.contains(1);
+boolean containsTen = range.contains(10);
+String display = range.formattedString();</code></pre></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="commons-lib.features.1.title">实用工具与校验</li><li data-i18n="commons-lib.features.2.title">结构化数据</li><li data-i18n="commons-lib.features.3.title">扩展函数接口</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 21</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Java</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/commons-lib.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="teamcraft">
+    <p class="lead" data-i18n="teamcraft.lead">办小游戏、搞比赛时手动建队太麻烦，所以我做了这个模组：选好玩家，设定分队规则，一次就能把队伍建好。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/TeamCraft" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Piscescup/TeamCraft/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.preview">项目预览</h3>
+      <div class="example"><div class="placeholder"><span translate="no">TeamCraft</span><span data-i18n="home.missingScreen">[项目截图待补]</span></div></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="teamcraft.features.1.title">灵活分队</li><li data-i18n="teamcraft.features.2.title">自定义队伍</li><li data-i18n="teamcraft.features.3.title">界面与命令</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div><div><dt data-i18n="mc-wiki.side">运行端</dt><dd><span data-i18n="project.sideBoth">服务端与客户端</span></dd></div><div><dt data-i18n="mc-wiki.dependencies">所需依赖</dt><dd>Fabric API · Mod Menu (optional)</dd></div><div><dt data-i18n="mc-wiki.versions">支持的游戏版本</dt><dd>1.21 – 26.3</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/teamcraft.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="clear-f3">
+    <p class="lead" data-i18n="clear-f3.lead">原版 F3 信息密密麻麻，找一行数据很费眼。Clear F3 把它们按位置、内存、渲染、光照等分成面板，标签和数值对齐，还能给每一行单独上色。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/clear-f3" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Piscescup/clear-f3/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.preview">项目预览</h3>
+      <div class="example"><div class="placeholder"><span translate="no">Clear F3</span><span data-i18n="home.missingScreen">[项目截图待补]</span></div></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="clear-f3.features.1.title">分组面板</li><li data-i18n="clear-f3.features.2.title">逐行配色</li><li data-i18n="clear-f3.features.3.title">多版本支持</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 17 / 21 / 25</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Fabric · NeoForge</dd></div><div><dt data-i18n="mc-wiki.side">运行端</dt><dd><span data-i18n="mc-wiki.client">仅客户端</span></dd></div><div><dt data-i18n="mc-wiki.versions">支持的游戏版本</dt><dd>1.20.1 – 26.3</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/clear-f3.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="calc-commands">
+    <p class="lead" data-i18n="calc-commands.lead">建造时总要算材料，于是我把计算器搬进了聊天栏：一条 /calc 命令，从 64*27 到解方程、求导都能算。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/calc-commands" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Piscescup/calc-commands/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.preview">项目预览</h3>
+      <div class="example"><div class="placeholder"><span translate="no">Calc Commands</span><span data-i18n="home.missingScreen">[项目截图待补]</span></div></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="calc-commands.features.1.title">日常计算</li><li data-i18n="calc-commands.features.2.title">代数与微积分</li><li data-i18n="calc-commands.features.3.title">聊天内辅助</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 25</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div><div><dt data-i18n="mc-wiki.side">运行端</dt><dd><span data-i18n="mc-wiki.client">仅客户端</span></dd></div><div><dt data-i18n="mc-wiki.dependencies">所需依赖</dt><dd>Fabric API</dd></div><div><dt data-i18n="mc-wiki.versions">支持的游戏版本</dt><dd>26.3</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/calc-commands.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="pcmc-dev-lib">
+    <p class="lead" data-i18n="pcmc-dev-lib.lead">提供链式 API，用于注册内容并生成语言、标签、配方与村民交易数据，适用于 Minecraft 26.2。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/pcmc-dev-lib" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Piscescup/pcmc-dev-lib/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.preview">项目预览</h3>
+      <div class="example"><div class="placeholder"><span translate="no">PCMC Develop Lib</span><span data-i18n="home.missingScreen">[项目截图待补]</span></div></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="pcmc-dev-lib.features.1.title">内容注册</li><li data-i18n="pcmc-dev-lib.features.2.title">数据生成</li><li data-i18n="pcmc-dev-lib.features.3.title">统一的注册流程</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 25</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div><div><dt data-i18n="mc-wiki.versions">支持的游戏版本</dt><dd>26.2</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/pcmc-dev-lib.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
+  <template data-detail="pc-develop-lib">
+    <p class="lead" data-i18n="pc-develop-lib.lead">封装内容注册、语言与标签数据生成等基础模块，帮助 Fabric 模组开发减少重复样板代码。</p>
+    <div class="destinations">
+      <a href="https://github.com/Piscescup/PiscesCup-Develop-Lib-Ver_2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <span data-i18n="home.missingDownload">[下载链接待确认]</span>
+    </div>
+    <section class="evidence">
+      <h3 data-i18n="home.preview">项目预览</h3>
+      <div class="example"><div class="placeholder"><span translate="no">PC Develop Lib · V2</span><span data-i18n="home.missingScreen">[项目截图待补]</span></div></div>
+    </section>
+    <section><h3 data-i18n="home.features">主要特性</h3><ul class="features"><li data-i18n="pc-develop-lib.features.1.title">内容注册</li><li data-i18n="pc-develop-lib.features.2.title">语言数据生成</li><li data-i18n="pc-develop-lib.features.3.title">标签数据生成</li></ul></section>
+    <section><h3 data-i18n="home.stack">技术栈</h3><dl class="facts"><div><dt data-i18n="project.runtime">运行环境</dt><dd>Java 25</dd></div><div><dt data-i18n="project.platform">适用平台</dt><dd>Minecraft Fabric</dd></div></dl></section>
+    <div class="detail-foot"><a href="./projects/pc-develop-lib.html"><span data-i18n="home.fullPage">完整项目介绍</span> <span aria-hidden="true">→</span></a></div>
+  </template>
 </body>
 </html>

@@ -1,10 +1,9 @@
-// Runs before first paint to prevent theme flash on reload.
+// Runs before first paint. A theme URL previews a palette without saving it.
 (() => {
-  try {
-    const saved = localStorage.getItem('piscescup.theme');
-    const theme = saved === 'dark' || saved === 'light' ? saved : 'light';
-    document.documentElement.dataset.theme = theme;
-  } catch {
-    document.documentElement.dataset.theme = 'light';
+  const requested = new URLSearchParams(location.search).get('theme');
+  let theme = requested;
+  if (theme !== 'light' && theme !== 'dark') {
+    try { theme = localStorage.getItem('piscescup.theme'); } catch { /* Optional storage. */ }
   }
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
 })();
